@@ -246,7 +246,7 @@ def get_all_files_service(
 
         total = db.exec(select(func.count()).select_from(base_filter.subquery())).one()
 
-        files = db.exec(base_filter.offset(offset).limit(limit)).all()
+        files = db.exec(base_filter.order_by(DataFile.created_on, DataFile.id).offset(offset).limit(limit)).all()
         data = []
         for file in files:
             # Prefer cached columns/row_count from the DB

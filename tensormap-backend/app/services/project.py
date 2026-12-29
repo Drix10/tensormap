@@ -103,7 +103,7 @@ def get_all_projects_service(
 
         sort_col = _PROJECT_SORT_COLUMNS[sort_by]
         order_clause = sort_col.asc() if order == "asc" else sort_col.desc()
-        stmt = stmt.group_by(Project.id).order_by(order_clause).offset(offset).limit(limit)
+        stmt = stmt.group_by(Project.id).order_by(order_clause, Project.id).offset(offset).limit(limit)
         rows = db.exec(stmt).all()
         data = [
             {

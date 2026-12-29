@@ -789,7 +789,7 @@ def get_available_model_list(
     """Return a paginated list of saved models with basic info (backward compatible)."""
     if offset < 0 or not (1 <= limit <= 200):
         return _resp(400, False, "Invalid pagination parameters: offset must be >= 0 and limit between 1 and 200")
-    base_filter = select(ModelBasic).order_by(ModelBasic.created_on.desc())
+    base_filter = select(ModelBasic).order_by(ModelBasic.created_on.desc(), ModelBasic.id.desc())
     if project_id is not None:
         base_filter = base_filter.where(ModelBasic.project_id == project_id)
 
@@ -888,7 +888,7 @@ def get_training_history_service(
     """Return a paginated list of models with enriched metadata for training history view."""
     if offset < 0 or not (1 <= limit <= 200):
         return _resp(400, False, "Invalid pagination parameters: offset must be >= 0 and limit between 1 and 200")
-    base_filter = select(ModelBasic).order_by(ModelBasic.created_on.desc())
+    base_filter = select(ModelBasic).order_by(ModelBasic.created_on.desc(), ModelBasic.id.desc())
     if project_id is not None:
         base_filter = base_filter.where(ModelBasic.project_id == project_id)
 
